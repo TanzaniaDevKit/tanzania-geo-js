@@ -14,6 +14,14 @@
     "offline"
   ],
   "author": "Fikiri SM",
+  "homepage": "https://github.com/TanzaniaDevKit/tanzania-geo-js#readme",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/TanzaniaDevKit/tanzania-geo-js.git"
+  },
+  "bugs": {
+    "url": "https://github.com/TanzaniaDevKit/tanzania-geo-js/issues"
+  },
   "license": "UNLICENSED",
   "type": "module",
   "sideEffects": false,
