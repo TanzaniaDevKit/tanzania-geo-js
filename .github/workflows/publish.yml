@@ -1,0 +1,40 @@
+name: Publish
+
+# Runs only when a person publishes a GitHub release. Uses npm trusted
+# publishing (OIDC): there is no npm token in this repository.
+#
+# While package.json contains "private": true, `npm publish` refuses to run.
+# That flag is removed deliberately, by the maintainer, for the first release.
+
+on:
+  release:
+    types: [published]
+
+permissions:
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+      - run: npm ci
+      - name: Release tag matches package version
+        run: |
+          version="$(node -p "require('./package.json').version")"
+          if [ "v$version" != "$GITHUB_REF_NAME" ]; then
+            echo "Tag $GITHUB_REF_NAME does not match package version $version" >&2
+            exit 1
+          fi
+      - name: All checks
+        run: npm run check
+      - name: Publish with provenance
+        run: npm publish --provenance --access public

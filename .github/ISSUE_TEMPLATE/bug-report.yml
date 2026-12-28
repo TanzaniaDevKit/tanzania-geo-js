@@ -1,0 +1,25 @@
+name: Bug report
+description: The library returns something wrong, fails to build, or types are incorrect
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: A wrong, missing or misplaced place name is a data problem. Please report it to the tanzania-geo-data repository instead.
+  - type: textarea
+    id: code
+    attributes:
+      label: Code that shows the problem
+      render: ts
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: Expected and actual result
+    validations:
+      required: true
+  - type: input
+    id: environment
+    attributes:
+      label: Package version, runtime and bundler
+      placeholder: tanzania-geo 0.1.0, Node 24, Vite 7
