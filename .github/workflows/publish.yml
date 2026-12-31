@@ -5,6 +5,10 @@ name: Publish
 #
 # While package.json contains "private": true, `npm publish` refuses to run.
 # That flag is removed deliberately, by the maintainer, for the first release.
+#
+# The package embeds the TanzaniaGeo dataset, which the MIT License of the
+# software does not cover. The workflow also refuses while the dataset metadata
+# vendored in data/dataset.json records the data license as unresolved.
 
 on:
   release:
@@ -34,6 +38,15 @@ jobs:
             echo "Tag $GITHUB_REF_NAME does not match package version $version" >&2
             exit 1
           fi
+      - name: The license of the bundled dataset is resolved
+        run: |
+          node -e '
+            const data = require("./data/dataset.json").license.data;
+            if (data.status !== "resolved" || typeof data.spdx !== "string") {
+              console.error(`The license of the bundled dataset is not resolved (data/dataset.json says "${data.status}"). The MIT License of the software does not cover the dataset.`);
+              process.exit(1);
+            }
+          '
       - name: All checks
         run: npm run check
       - name: Publish with provenance

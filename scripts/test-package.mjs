@@ -78,6 +78,8 @@ const [packed] = JSON.parse(run("npm", ["pack", "--dry-run", "--json", "--ignore
 const files = packed.files.map((file) => file.path).sort();
 assert.deepEqual(files, [
   "CHANGELOG.md",
+  "DATA-NOTICE.md",
+  "LICENSE",
   "README.md",
   "dist/index.cjs",
   "dist/index.d.cts",
