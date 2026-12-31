@@ -7,6 +7,9 @@ Part of [**TanzaniaGeo**](https://github.com/TanzaniaDevKit), a free,
 community-driven developer project that provides consistent, developer-friendly
 geographical data for Tanzania. Created by Fikiri SM.
 
+**Documentation:** <https://tanzaniadevkit.github.io/tanzania-geo-docs/sdk/javascript> ·
+[Data explorer](https://tanzaniadevkit.github.io/tanzania-geo-docs/explorer)
+
 - 31 regions, 154 districts, 4,080 wards, embedded in the package
 - No network, no database, no dependencies
 - Works in Node.js and in browsers; ESM and CommonJS; full type declarations
